@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  AI 形象網站 · 作品集（單頁）
+  使用前請替換 3 處（搜尋「TODO」）：
+  1. img/ 內三張 demo 截圖：songsong.jpg / onsense.jpg / cacao.jpg
+  2. 三個 case 的 demo 連結（<a class="case-title"> 的 href）
+  3. 頁尾聯絡方式（LINE / Email / 電話）
+  4. img/ 補兩張新 demo 截圖：dailyblossom.jpg / shangu.jpg
+  5. 拾松、Onsense、可可德歐的 demo 連結（目前仍是 #）
+============================================================ -->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>形象網站製作 — 礁溪 · AI 輔助 · 24hr 交付</title>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#191816;
+  --ink:#f5f2ec;
+  --muted:#a8a49c;
+  --accent:#e0a458;
+  --line:rgba(245,242,236,.14);
+  --serif:'Noto Serif TC',serif;
+  --sans:'Noto Sans TC',sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.75;overflow-x:hidden;}
+::selection{background:var(--ink);color:var(--bg);}
+a{color:inherit;text-decoration:none;}
+img{display:block;width:100%;height:100%;object-fit:cover;}
+
+/* ---- nav ---- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:1.25rem clamp(1.25rem,4vw,3rem);border-bottom:1px solid var(--line);
+  background:rgba(25,24,22,.82);backdrop-filter:blur(12px);
+  transition:transform .35s cubic-bezier(.45,.05,.55,.95),opacity .35s;}
+.nav.nav-hidden{transform:translateY(-66%);opacity:0;}
+.nav-logo{font-family:var(--mono);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;}
+.nav-logo b{color:var(--accent);font-weight:400;}
+.nav-links{display:flex;gap:2rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;}
+.nav-links a{position:relative;padding-bottom:2px;}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--accent);transition:width .3s;}
+.nav-links a:hover::after{width:100%;}
+@media(max-width:640px){.nav-links{gap:1rem;}}
+
+/* ---- hero ---- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:clamp(1.25rem,4vw,3rem);padding-top:6rem;position:relative;}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:clamp(1.5rem,4vh,3rem);}
+.hero-line{display:block;overflow:hidden;}
+.hero-title{font-family:var(--serif);font-weight:900;line-height:.95;letter-spacing:.01em;
+  font-size:clamp(3rem,12.5vw,11.5rem);}
+.hero-line:last-child .hero-title{text-align:right;color:var(--accent);}
+.hero-sub{max-width:34em;margin-top:clamp(1.5rem,4vh,2.5rem);color:var(--muted);font-size:clamp(.9rem,1.4vw,1.05rem);}
+.hero-meta{display:flex;justify-content:space-between;margin-top:clamp(2rem,6vh,4rem);padding-top:1.25rem;
+  border-top:1px solid var(--line);font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+
+/* ---- cases ---- */
+.cases{padding:clamp(4rem,12vh,8rem) clamp(1.25rem,4vw,3rem);}
+.sec-label{font-family:var(--mono);font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:1rem;margin-bottom:clamp(3rem,8vh,5rem);}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--line);}
+.case{padding:clamp(2.5rem,7vh,4.5rem) 0;border-top:1px solid var(--line);}
+.case-head{display:flex;align-items:baseline;gap:clamp(1rem,3vw,2.5rem);flex-wrap:wrap;}
+.case-num{font-family:var(--mono);font-size:.85rem;color:var(--accent);letter-spacing:.1em;}
+.case-title{font-family:var(--serif);font-weight:900;font-size:clamp(2.2rem,7vw,6.5rem);line-height:1.05;transition:color .3s;}
+.case:hover .case-title{color:var(--accent);}
+.case-tags{margin-left:auto;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;text-align:right;}
+.shot{margin-top:clamp(1.5rem,4vh,2.5rem);aspect-ratio:16/9;overflow:hidden;position:relative;
+  /* 圖片載入失敗時的色塊保護（onerror 會藏起 img） */
+  background:linear-gradient(135deg,#3a2e22,#191816 60%,#2b2118);}
+.shot img{transition:transform .8s cubic-bezier(.2,.6,0,1);}
+.case:hover .shot img{transform:scale(1.04);}
+.case:nth-child(odd) .shot{width:min(880px,100%);}
+.case:nth-child(even) .shot{width:min(680px,92%);margin-left:auto;}
+.case-desc{margin-top:1.25rem;max-width:32em;color:var(--muted);font-size:.92rem;}
+.case-desc .en{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:.35rem;}
+
+/* ---- terms ---- */
+.terms{padding:clamp(4rem,12vh,8rem) clamp(1.25rem,4vw,3rem);}
+.term{display:flex;justify-content:space-between;align-items:baseline;gap:2rem;padding:1.5rem 0;border-top:1px solid var(--line);}
+.term:last-child{border-bottom:1px solid var(--line);}
+.term-k{font-family:var(--serif);font-weight:600;font-size:clamp(1.1rem,2.4vw,1.6rem);}
+.term-v{font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;text-align:right;}
+.term-v strong{color:var(--accent);font-weight:400;font-size:1rem;}
+
+/* ---- footer ---- */
+.footer{padding:clamp(4rem,14vh,9rem) clamp(1.25rem,4vw,3rem) clamp(2rem,5vh,3rem);}
+.footer-big{font-family:var(--serif);font-weight:900;font-size:clamp(2.4rem,9vw,8rem);line-height:1;}
+.footer-big em{font-style:normal;color:var(--accent);}
+.contact-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:clamp(2rem,6vh,4rem);
+  padding-top:1.5rem;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+/* TODO(3)：換成你的聯絡方式 */
+.contact-row a{color:var(--ink);border-bottom:1px solid var(--accent);padding-bottom:2px;}
+
+/* ---- motion safety ---- */
+.js .hero-title,.js .hero-sub,.js .hero-meta,.js .eyebrow{opacity:0;}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+  .js .hero-title,.js .hero-sub,.js .hero-meta,.js .eyebrow{opacity:1;}
+}
+</style>
+<base target="_blank">
+</head>
+<body>
+<nav class="nav" id="nav">
+  <a class="nav-logo" href="#top">WEB <b>/</b> 礁溪</a>
+  <div class="nav-links">
+    <a href="#cases">作品</a>
+    <a href="#terms">方案</a>
+    <a href="#contact">聯絡</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <p class="eyebrow">Portfolio — Jiaoxi · Yilan · 2026</p>
+  <span class="hero-line"><span class="hero-title">一頁形象網站</span></span>
+  <span class="hero-line"><span class="hero-title">給在地的店*</span></span>
+  <p class="hero-sub">AI 輔助製作、設計品質不打折。為礁溪的餐飲、民宿、甜點店打造不用維護的網路門面——做完就是你的，不收月費。</p>
+  <div class="hero-meta">
+    <span>Single Page Site</span>
+    <span>Mobile First</span>
+    <span>No Subscription</span>
+  </div>
+</header>
+
+<main class="cases" id="cases">
+  <p class="sec-label">Selected Work — 05</p>
+
+  <article class="case">
+    <div class="case-head">
+      <span class="case-num">01</span>
+      <a class="case-title" href="https://dapper-palmier-cb92f9.netlify.app">山穀裏 The Valley Kitchen</a>
+      <div class="case-tags">餐廳 [山谷]<br><a href="https://dapper-palmier-cb92f9.netlify.app" style="color:var(--accent)">Live Demo ↗</a></div>
+    </div>
+    <div class="shot"><img src="img/shangu.jpg" alt="山穀裏 demo" loading="lazy" onerror="this.style.display='none'"></div>
+    <p class="case-desc"><span class="en">Restaurant — Live</span>墨綠木質調，主餐全景 Hero、錯落產品卡。已部署，可直接開啟。</p>
+  </article>
+
+  <article class="case">
+    <div class="case-head">
+      <span class="case-num">02</span>
+      <a class="case-title" href="https://dailyblossom-cafe.vercel.app">蒔花 DailyBlossom Cafe</a>
+      <div class="case-tags">咖啡廳 [植栽]<br><a href="https://dailyblossom-cafe.vercel.app" style="color:var(--accent)">Live Demo ↗</a></div>
+    </div>
+    <div class="shot"><img src="img/dailyblossom.jpg" alt="蒔花 demo" loading="lazy" onerror="this.style.display='none'"></div>
+    <p class="case-desc"><span class="en">Cafe — Live</span>奶油粉綠淺色版，拱窗空間配 16:9 大圖卡。已部署，可直接開啟。</p>
+  </article>
+
+  <article class="case">
+    <div class="case-head">
+      <span class="case-num">03</span>
+      <a class="case-title" href="#">拾松辦桌小吃</a>
+      <div class="case-tags">餐飲 [辦桌菜]<br>設計 [AI 輔助]</div>
+    </div>
+    <!-- TODO(1)：img/ 放入三家 demo 截圖（檔名如下） -->
+    <div class="shot"><img src="img/songsong.jpg" alt="拾松辦桌小吃 demo" loading="lazy" onerror="this.style.display='none'"></div>
+    <p class="case-desc"><span class="en">Restaurant — Demo</span>溫暖紅橘與木質調，滾動式菜色展示。傳統辦桌菜的熱鬧，用現代網頁呈現。</p>
+  </article>
+
+  <article class="case">
+    <div class="case-head">
+      <span class="case-num">04</span>
+      <a class="case-title" href="#">Onsense Villa</a>
+      <div class="case-tags">民宿 [溫泉]<br>設計 [AI 輔助]</div>
+    </div>
+    <div class="shot"><img src="img/onsense.jpg" alt="Onsense Villa demo" loading="lazy" onerror="this.style.display='none'"></div>
+    <p class="case-desc"><span class="en">B&B — Demo</span>白灰大地色系、大量留白，襯托溫泉民宿的寧靜與高級感。逐字浮現的標題進場。</p>
+  </article>
+
+  <article class="case">
+    <div class="case-head">
+      <span class="case-num">05</span>
+      <a class="case-title" href="#">可可德歐 CACAO D'or</a>
+      <div class="case-tags">甜點 [巧克力]<br>設計 [AI 輔助]</div>
+    </div>
+    <div class="shot"><img src="img/cacao.jpg" alt="可可德歐 demo" loading="lazy" onerror="this.style.display='none'"></div>
+    <p class="case-desc"><span class="en">Chocolatier — Demo</span>棕金奶油色調、高低錯落的雜誌式排版，加入金棗與威士忌的在地文案企劃。</p>
+  </article>
+  <article class="case">
+    <div class="case-head">
+      <span class="case-num">04</span>
+      <a class="case-title" href="https://stellular-entremet-8efa01.netlify.app">蒔花 DailyBlossom Cafe</a>
+      <div class="case-tags">咖啡廳 [粉綠奶油]<br>已上線 [Demo]</div>
+    </div>
+    <div class="shot"><img src="img/dailyblossom.jpg" alt="蒔花 demo" loading="lazy" onerror="this.style.display='none'"></div>
+    <p class="case-desc"><span class="en">Cafe — Live Demo</span>奶油粉綠淺色調、拱窗意象，產品區採大圖配雙欄的雜誌式節奏。</p>
+  </article>
+
+  <article class="case">
+    <div class="case-head">
+      <span class="case-num">05</span>
+      <a class="case-title" href="https://boisterous-taffy-e08686.netlify.app">山穀裏 The Valley Kitchen</a>
+      <div class="case-tags">餐廳 [墨綠木質]<br>已上線 [Demo]</div>
+    </div>
+    <div class="shot"><img src="img/shangu.jpg" alt="山穀裏 demo" loading="lazy" onerror="this.style.display='none'"></div>
+    <p class="case-desc"><span class="en">Restaurant — Live Demo</span>墨綠木質深色調，三欄錯落卡片，襯托山谷餐廳的山林氣質。</p>
+  </article>
+</main>
+
+<section class="terms" id="terms">
+  <p class="sec-label">Terms — 方案內容</p>
+  <div class="term"><span class="term-k">一頁式形象網站</span><span class="term-v"><strong>NT$18,000</strong> 起</span></div>
+  <div class="term"><span class="term-k">手機版優先設計</span><span class="term-v">Included</span></div>
+  <div class="term"><span class="term-k">免費空間代管</span><span class="term-v">No Monthly Fee</span></div>
+  <div class="term"><span class="term-k">內容微調</span><span class="term-v">2 次</span></div>
+  <div class="term"><span class="term-k">訂金 / 尾款</span><span class="term-v">50% / 驗收</span></div>
+  <div class="term"><span class="term-k">交件時間</span><span class="term-v">資料齊備約一週</span></div>
+</section>
+
+<footer class="footer" id="contact">
+  <p class="footer-big">把你的店，<br>放上<em>網路</em>。</p>
+  <div class="contact-row">
+    <!-- TODO(3)：換成你的聯絡方式 -->
+    <span>Jiaoxi, Yilan — 24.83°N 121.77°E</span>
+    <span>LINE：＿＿＿＿＿　/　Email：＿＿＿＿＿</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.gsap) gsap.registerPlugin(ScrollTrigger);
+
+  // Lenis smooth scroll（載入失敗則退回原生滾動，不影響閱讀）
+  if (!reduce && window.Lenis && window.gsap) {
+    var lenis = new Lenis({ lerp: 0.1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); lenis.scrollTo(target); }
+      });
+    });
+  }
+
+  if (reduce || !window.gsap) {
+    document.querySelectorAll('.hero-title,.hero-sub,.hero-meta,.eyebrow').forEach(function(el){ el.style.opacity = 1; });
+    return;
+  }
+
+  // Hero：遮罩逐行浮現
+  gsap.to('.eyebrow', { opacity: 1, duration: .6, delay: .1 });
+  gsap.fromTo('.hero-title', { yPercent: 100 }, { yPercent: 0, opacity: 1, duration: 1, ease: 'power3.out', stagger: .12, delay: .2 });
+  gsap.to('.hero-sub', { opacity: 1, y: 0, duration: .8, delay: .7 });
+  gsap.to('.hero-meta', { opacity: 1, duration: .8, delay: .9 });
+
+  // 各區塊進場
+  gsap.utils.toArray('.case, .term').forEach(function(el){
+    gsap.fromTo(el, { y: 40, opacity: 0 }, {
+      y: 0, opacity: 1, duration: .8, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 85%' }
+    });
+  });
+
+  // 截圖視差
+  gsap.utils.toArray('.shot img').forEach(function(img){
+    gsap.fromTo(img, { y: -30 }, {
+      y: 30, ease: 'none',
+      scrollTrigger: { trigger: img.closest('.shot'), start: 'top bottom', end: 'bottom top', scrub: 1 }
+    });
+  });
+
+  // 頁尾大標
+  gsap.fromTo('.footer-big', { y: 60, opacity: 0 }, {
+    y: 0, opacity: 1, duration: 1, ease: 'power3.out',
+    scrollTrigger: { trigger: '.footer', start: 'top 75%' }
+  });
+
+  // Nav：下滾隱藏、上滾顯示
+  var nav = document.getElementById('nav'), lastY = 0;
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY;
+    nav.classList.toggle('nav-hidden', y > lastY && y > 120);
+    lastY = y;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
